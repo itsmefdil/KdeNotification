@@ -10,6 +10,8 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  # Re-run by hand for a tag: gh workflow run Release --ref v<version>
+  workflow_dispatch:
 
 permissions:
   contents: write
