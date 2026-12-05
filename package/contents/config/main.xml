@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="centerWidth" type="Int">
+      <label>Notification Center width in pixels</label>
+      <default>380</default>
+      <min>320</min>
+      <max>560</max>
+    </entry>
+    <entry name="animations" type="Bool">
+      <label>Animate the Notification Center when it opens and closes</label>
+      <default>true</default>
+    </entry>
+    <entry name="maxBanners" type="Int">
+      <label>Banners shown at once; older ones stack behind the last</label>
+      <default>3</default>
+      <min>1</min>
+      <max>5</max>
+    </entry>
+    <entry name="bannerScreen" type="String">
+      <label>Where banners appear: "panel" (the screen of this widget's panel) or "active" (the screen of the active window)</label>
+      <default>panel</default>
+    </entry>
+    <entry name="sounds" type="Bool">
+      <label>Play notification sounds</label>
+      <default>true</default>
+    </entry>
+    <entry name="soundMode" type="String">
+      <label>"app": only when the app asks for a sound; "all": every notification</label>
+      <default>app</default>
+    </entry>
+    <entry name="defaultSound" type="String">
+      <label>Sound for notifications without their own: a theme sound name or an absolute path</label>
+      <default>message-new-instant</default>
+    </entry>
+    <entry name="criticalSound" type="String">
+      <label>Sound for critical notifications without their own</label>
+      <default>dialog-warning</default>
+    </entry>
+    <entry name="soundWhileCenterOpen" type="Bool">
+      <label>Also play sounds while the Notification Center is open</label>
+      <default>false</default>
+    </entry>
+    <entry name="groupByApp" type="Bool">
+      <label>Stack notifications from the same application</label>
+      <default>true</default>
+    </entry>
+    <entry name="showUnreadDot" type="Bool">
+      <label>Show a dot on the panel icon for unread notifications</label>
+      <default>true</default>
+    </entry>
+    <entry name="lastRead" type="String">
+      <label>When the Notification Center was last opened (ISO 8601); internal</label>
+      <default></default>
+    </entry>
+  </group>
+</kcfg>

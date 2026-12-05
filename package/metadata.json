@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Fadilah Riczky"
+            }
+        ],
+        "BugReportUrl": "https://github.com/itsmefdil/KdeNotification/issues",
+        "Category": "System Information",
+        "Description": "macOS-style notifications: a Notification Center that slides in from the right edge of the screen",
+        "Icon": "preferences-desktop-notification-bell",
+        "Id": "io.github.itsmefdil.kdenotification",
+        "License": "GPL-3.0-or-later",
+        "Name": "Notification Center",
+        "Version": "1.0.0",
+        "Website": "https://github.com/itsmefdil/KdeNotification"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,45 @@
+# Build the .plasmoid and attach it to a GitHub Release whenever a version tag is pushed.
+#
+#   1. bump "Version" in package/metadata.json and commit
+#   2. git tag v<version> && git push origin v<version>
+#
+# The KDE Store has no upload API, so the store update stays manual:
+# download the .plasmoid from the release and upload it on store.kde.org.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check tag matches metadata.json version
+        run: |
+          VERSION=$(python3 -c 'import json;print(json.load(open("package/metadata.json"))["KPlugin"]["Version"])')
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match metadata.json Version $VERSION"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build .plasmoid
+        run: |
+          scripts/package.sh
+          FILE="build/KdeNotification-$VERSION.plasmoid"
+          unzip -l "$FILE" | grep -q " metadata.json$" || { echo "::error::metadata.json missing at package root"; exit 1; }
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$FILE" \
+            --title "Notification Center $VERSION" \
+            --generate-notes

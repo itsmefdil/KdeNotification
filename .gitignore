@@ -1,0 +1,14 @@
+# Build / packaging
+build/
+*.plasmoid
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Qt
+*.qmlc
+*.jsc
+.qmlls.ini
